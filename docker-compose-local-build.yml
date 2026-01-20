@@ -40,6 +40,8 @@ services:
   postgres:
     image: postgres:16
     pull_policy: always
+    ports: 
+      - "${POSTGRES_PORT:-5434}:5432"
     volumes:
       - postgres-data:/var/lib/postgresql/data
     environment:
@@ -147,6 +149,8 @@ services:
       OPENAI_API_KEY: ${OPENAI_API_KEY}
       AEAD_SECRET_KEY: ${AEAD_SECRET_KEY}
       QUICKWIT_SEARCH_URL: http://quickwit:7280
+      NEXTAUTH_URL: http://localhost:${FRONTEND_HOST_PORT:-3000}
+      NEXTAUTH_SECRET: ${NEXTAUTH_SECRET:-some_secret}
 
 volumes:
   clickhouse-data:
